@@ -13,6 +13,11 @@ create table if not exists public.widgets (
 
 create index if not exists widgets_user_idx on public.widgets (user_id);
 
+-- Expose only this table, only to signed-in users, through the Data API
+-- (needed when "Grant API access to new tables automatically" is off). Anonymous visitors get nothing.
+revoke all on public.widgets from anon;
+grant select, insert, update, delete on public.widgets to authenticated;
+
 -- Every user sees and changes only their own canvas (Z1).
 alter table public.widgets enable row level security;
 
