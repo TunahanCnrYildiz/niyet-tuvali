@@ -1,0 +1,14 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`determinism contract (snapshots) > same request -> byte-identical user message 1`] = `
+"ŞİMDİ: 2026-12-18T10:00
+ÖN FİLTRE İPUCU: countdown (yalnızca ipucu)
+NİYET: Final sınavıma geri sayım koy"
+`;
+
+exports[`determinism contract (snapshots) > system prompt and response schema are pinned by hash 1`] = `
+{
+  "prompt": "12917f51cfa9eb1a",
+  "schema": "51f6b800fe3f2534",
+}
+`;
