@@ -7,7 +7,7 @@ export function localNow(d = new Date()): string {
 }
 
 /** Never throws: every failure becomes a Turkish message (Z9). */
-export async function requestWidget(intent: string, current: Widget | null, timeoutMs = 20000): Promise<IntentResponse> {
+export async function requestWidget(intent: string, current: Widget | null, timeoutMs = 25000): Promise<IntentResponse> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {

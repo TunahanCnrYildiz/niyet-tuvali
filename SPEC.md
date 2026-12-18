@@ -51,7 +51,7 @@ Hata yanıtı: `{ "ok": false, "code": "…", "message": "Türkçe, kullanıcıy
 ## 4. Hat
 
 1. **Ön filtre (deterministik, `src/shared/prefilter.ts`)**: metni normalize eder (Türkçe i/İ, boşluk, noktalama), boş/uzun/saldırı kalıplarını keser, anahtar kelimeden bir `type` ipucu çıkarır.
-2. **LLM**: Gemini (`temperature: 0`, `responseSchema`), 8 sn içinde yanıt yoksa ya da hata varsa OpenRouter (Qwen, `temperature: 0`, `json_schema`).
+2. **LLM**: Gemini (`temperature: 0`, `responseSchema`), 10 sn içinde yanıt yoksa ya da hata varsa OpenRouter (Qwen, `temperature: 0`, `json_schema`).
 3. **Doğrulama**: Zod şeması. Uymayan çıktı `invalid_output`.
 4. **Kural yedeği**: İki sağlayıcı da yoksa ve ipucu `note`, `todo` ya da `clock` ise, kutu deterministik kurallarla kurulur (`source: "kural"`), arayüz bunu kullanıcıya söyler.
 

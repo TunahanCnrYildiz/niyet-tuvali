@@ -110,3 +110,24 @@ describe("determinism contract (snapshots)", () => {
     expect({ prompt: sha(SYSTEM_PROMPT), schema: sha(JSON.stringify(LLM_SCHEMA)) }).toMatchSnapshot();
   });
 });
+
+describe("editing keeps the current box as the base", () => {
+  const current = { type: "countdown", title: "Final sınavı", target: "2027-01-15T09:00", showProgress: false, accent: "rose" } as const;
+
+  it("a field the model leaves out keeps its current value", () => {
+    const out = parseModelOutput(JSON.stringify({ type: "countdown", title: "Final sınavı", target: "2027-01-15T09:00", showProgress: true, start: "2026-12-18T10:00" }), current);
+    expect(out).toEqual({ ok: true, widget: { ...current, showProgress: true, start: "2026-12-18T10:00" } });
+  });
+
+  it("a type change starts from scratch instead of carrying old fields", () => {
+    const out = parseModelOutput(JSON.stringify({ type: "note", title: "Sınav", text: "çalış" }), current);
+    expect(out.ok && out.widget).toEqual({ type: "note", title: "Sınav", text: "çalış", accent: "slate" });
+  });
+});
+
+describe("size suggestions are clamped, not fatal", () => {
+  it("w 400 becomes 12, h 0 becomes 2", () => {
+    const out = parseModelOutput(JSON.stringify({ type: "note", title: "N", text: "t", w: 400, h: 0 }));
+    expect(out.ok && [out.widget.w, out.widget.h]).toEqual([12, 2]);
+  });
+});

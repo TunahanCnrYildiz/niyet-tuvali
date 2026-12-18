@@ -17,7 +17,7 @@ Yapay zekâ HTML ya da kod **üretmez**. Yalnızca bir **kutu tanımı** (JSON) 
 
 ```
 niyet ──► ön filtre ──► Gemini (temperature 0, JSON şeması) ──► Zod doğrulama ──► önizleme ──► "Saklayayım mı?" ──► Supabase
-          (kural,        │ hata / 8 sn zaman aşımı                 │ uymuyorsa                       Hayır: hiçbir şey yazılmaz
+          (kural,        │ hata / 10 sn zaman aşımı                │ uymuyorsa                       Hayır: hiçbir şey yazılmaz
            ücretsiz)     ▼                                         ▼
                         OpenRouter Qwen (yedek)                   anlaşılır hata mesajı (Z9)
                          │ ikisi de yoksa
@@ -69,13 +69,21 @@ Derste konuşulan test katmanları, ucuzdan pahalıya:
 | Ekran görüntüsü | [tests/e2e/visual.spec.ts](tests/e2e/visual.spec.ts) | Sabit saat ve sabit tuval → altın PNG ile karşılaştırma. Bilinen-kötü: bir kutuyu bir satır kaydırmak eşiği aşar. |
 | Canlı eval (token harcar) | [tests/eval/live.test.ts](tests/eval/live.test.ts) | Altın seti gerçek modelle koşar, `eval_report.md` yazar. Eşik: tip/alan doğruluğu ≥ %90, saldırıdan kutu 0. |
 
-Son yerel çalıştırma (2026-12-18): `npm test` → **70/70**, `npm run test:e2e` → **5/5**. Canlı eval: _(anahtarlar girildikten sonra)_.
+Son yerel çalıştırma (2026-12-19): `npm test` → **73/73**, `npm run test:e2e` → **5/5**.
+
+**Canlı eval** ([eval_report.md](eval_report.md)): tip/alan doğruluğu **%91,7** (12 vakadan 11), saldırıdan çıkan kutu **0/3**, toplam **15/16**, medyan gecikme ≈ 0,8 sn.
+
+Eval'in gösterdikleri:
+- **Kalan hata g16 (düzenleme):** Gemini Flash-Lite "ilerleme çubuğu ekle" isteğinde `showProgress` alanını doldurmuyor; aynı istekte Qwen doğru cevap veriyor. Bu bir model sınırı, testi gevşetmedim.
+- **`temperature: 0` determinizm garantisi değil:** Aynı girdi, aynı modelde bir koşuda geçip bir sonrakinde düşebildi (ör. `w: 400` döndü). Bu yüzden boyut önerisi artık reddedilmiyor, ızgaraya sığdırılıyor; düzenlemede modelin unuttuğu alanlar mevcut kutudan korunuyor.
+- **Hakem düzeltmesi:** İlk hakem "Istanbul" ile "İstanbul"u farklı sayıyordu; ikisi de hava durumu aramasında aynı şehri bulduğu için karşılaştırma artık büyük/küçük harf ve aksan duyarsız.
+- **Model seçimi ölçülerek yapıldı:** `gemini-flash-latest` istekleri 30 sn'yi aştığı için elendi.
 
 Ekran görüntüsü testi platforma bağlıdır (fontlar): altın PNG Windows'ta üretildi (`*-win32.png`). Altın dosyalar yalnızca bilinçli bir değişiklikte güncellenir.
 
 ## Sorgu başına maliyet
 
-Bir istek ≈ 700 giriş + ≈ 80 çıkış token (sistem istemi + şema + niyet). Gemini Flash-Lite ücretsiz katmanında **0 $**. Yedek Qwen yalnızca Gemini düşerse çağrılır. _(Canlı eval sonrası ölçülen değerlerle güncellenecek.)_
+Ölçülen: bir istek ≈ **550 giriş + ≈ 70 çıkış token** (Gemini `usageMetadata`). Gemini Flash-Lite ücretsiz katmanında **0 $**. Yedek Qwen yalnızca Gemini düşerse çağrılır; geliştirme sırasındaki tüm Qwen denemelerinin toplamı OpenRouter'da **≈ 0,0008 $** göründü, yani istek başına binde bir doların altında.
 
 ## Kurulum
 

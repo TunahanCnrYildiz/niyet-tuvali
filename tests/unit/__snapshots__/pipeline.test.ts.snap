@@ -8,7 +8,7 @@ NİYET: Final sınavıma geri sayım koy"
 
 exports[`determinism contract (snapshots) > system prompt and response schema are pinned by hash 1`] = `
 {
-  "prompt": "12917f51cfa9eb1a",
-  "schema": "51f6b800fe3f2534",
+  "prompt": "41b14f6d5f0238c8",
+  "schema": "7864047220b828f2",
 }
 `;

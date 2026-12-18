@@ -20,7 +20,11 @@ export type GoldenCase = {
 
 export const GOLDEN = golden as unknown as { now: string; cases: GoldenCase[] };
 
-const norm = (v: unknown) => (typeof v === "string" ? v.toLocaleLowerCase("tr-TR").trim() : JSON.stringify(v));
+// Strings compare case- and diacritic-insensitively: "Istanbul" and "İstanbul" name the same city for the weather lookup.
+const norm = (v: unknown) =>
+  typeof v === "string"
+    ? v.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/\p{M}/gu, "").replace(/ı/g, "i").trim()
+    : JSON.stringify(v);
 
 export function judge(c: GoldenCase, res: IntentResponse): { pass: boolean; why: string } {
   const e = c.expect;
