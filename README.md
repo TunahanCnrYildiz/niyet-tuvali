@@ -5,7 +5,7 @@ Yapay zekâ bu niyetten bir kutu önerir, tuvalde önizler ve sorar: **Saklayay�
 Kutuları sürükler, büyütür, küçültür, yeni bir istekle iyileştirir ya da silersin. Boş tuval zamanla sana özel bir sayfaya dönüşür.
 
 - 🌐 **Canlı:** https://niyet-tuvali.vercel.app (hesap aç sekmesinden e-posta + şifreyle hemen kullanılabilir)
-- ▶ **Demo videosu (YouTube):** _(eklenecek)_
+- ▶ **Demo videosu (YouTube):** https://youtu.be/i7ztYYd0k64
 
 | Boş tuval | Dolu tuval |
 |---|---|
