@@ -11,6 +11,8 @@ Kutuları sürükler, büyütür, küçültür, yeni bir istekle iyileştirir ya
 |---|---|
 | ![Boş tuval](docs/bos-tuval.png) | ![Dolu tuval](docs/dolu-tuval.png) |
 
+Görüntüler uçtan uca testten alındı (`tests/e2e/canvas.spec.ts`: yerel mod, sabit model cevapları), bu yüzden üst çubukta "yerel mod" yazar. Canlı sürümdeki akış demo videosunda.
+
 ## Nasıl çalışır: üretme, seç
 
 Yapay zekâ HTML ya da kod **üretmez**. Yalnızca bir **kutu tanımı** (JSON) döndürür: yedi hazır bileşenden birini seçer ve alanlarını doldurur. Kutuyu bu depodaki React bileşenleri çizer.
