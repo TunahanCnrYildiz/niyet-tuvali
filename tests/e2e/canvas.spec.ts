@@ -154,3 +154,23 @@ test("Z9: API failure, timeout and a broken widget never crash the page", async 
   await expect(boxes(page)).toHaveCount(1);
   await expect(page.getByText("Sağlam")).toBeVisible();
 });
+
+test("narrow screen: one full-width column in reading order, layout untouched", async ({ page }) => {
+  await login(page, "mobil");
+  await ask(page, "Final sınavıma geri sayım koy, 15 Ocak 09:00", "Evet");
+  await ask(page, "Tokyo saatini göster", "Evet");
+  const saved = await page.evaluate(() => localStorage.getItem("niyet-tuvali:canvas:mobil"));
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect(async () => {
+    const rects = await boxes(page).evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON() as DOMRect));
+    expect(rects).toHaveLength(2);
+    for (const r of rects) expect(r.width).toBeGreaterThan(330); // full width, not a 12th of the screen
+    expect(rects[1].top).toBeGreaterThanOrEqual(rects[0].bottom); // stacked, no overlap
+  }).toPass();
+  // The intent bar fits the phone screen.
+  const bar = await page.getByRole("button", { name: "Oluştur" }).boundingBox();
+  expect(bar!.x + bar!.width).toBeLessThanOrEqual(375);
+  // Viewing on a phone never rewrites the saved desktop layout.
+  expect(await page.evaluate(() => localStorage.getItem("niyet-tuvali:canvas:mobil"))).toBe(saved);
+});

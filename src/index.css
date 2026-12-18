@@ -68,8 +68,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid #3b6fd8; outline-
   top: 0;
   z-index: 20;
 }
-.topbar strong { letter-spacing: -0.01em; }
-.topbar .muted { margin-left: auto; }
+.topbar strong { letter-spacing: -0.01em; white-space: nowrap; }
+.topbar .muted { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .canvas {
   flex: 1;
@@ -162,6 +162,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #3b6fd8; outline-
   transform: translateX(-50%);
   width: min(720px, calc(100% - 24px));
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   z-index: 30;
 }
@@ -174,7 +175,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #3b6fd8; outline-
   border-radius: 999px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
-.intent-bar input { flex: 1; border: 0; padding: 8px 12px; background: transparent; min-width: 0; }
+.intent-bar input { flex: 1; width: 0; border: 0; padding: 8px 12px; background: transparent; min-width: 0; }
 .intent-bar input:focus-visible { outline: none; }
 .mic.on { background: #fde8e7; border-color: #f2b8b5; }
 .notice, .editing-chip {
@@ -197,5 +198,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #3b6fd8; outline-
 
 @media (max-width: 640px) {
   .box-actions { opacity: 1; }
+  .topbar { padding: 10px 12px; gap: 8px; }
+  .topbar .muted { font-size: 12px; }
   .big { font-size: 24px; }
 }

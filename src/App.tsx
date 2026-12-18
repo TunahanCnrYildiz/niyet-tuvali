@@ -13,6 +13,7 @@ const store = createStore();
 const PREVIEW = "__preview";
 // No vertical compaction: a box stays exactly where it is dropped, and cannot be dropped onto another box.
 const compactor = getCompactor(null, false, true);
+const NARROW_PX = 720;
 
 type Pending = { widget: Widget; source: Source; targetId: string | null };
 
@@ -140,11 +141,31 @@ function CanvasPage({ user, onSignOut }: { user: User; onSignOut: () => void }) 
     return { spot, saved: { x: spot.x, y: spot.y, ...size } };
   }, [pending, items]);
 
+  // Narrow screens (phones) get one full-width column in reading order. It is only a view:
+  // dragging and resizing are off there, so the saved desktop layout is never changed by it.
+  const narrow = width > 0 && width < NARROW_PX;
+
   const layout: Layout = useMemo(() => {
+    if (narrow) {
+      const l: Layout[number][] = [];
+      let y = 0;
+      if (previewBox) {
+        const h = previewBox.spot.h;
+        l.push({ i: PREVIEW, x: 0, y, w: COLS, h, static: true });
+        y += h;
+      }
+      const ordered = [...(items ?? [])].sort((a, b) => a.y - b.y || a.x - b.x);
+      for (const i of ordered) {
+        const h = Math.max(i.h, 3);
+        l.push({ i: i.id, x: 0, y, w: COLS, h, static: true });
+        y += h;
+      }
+      return l;
+    }
     const l = (items ?? []).map((i) => ({ i: i.id, x: i.x, y: i.y, w: i.w, h: i.h, minW: 2, minH: 2 }));
     if (previewBox) l.push({ i: PREVIEW, ...previewBox.spot, minW: 2, minH: 2, static: true } as (typeof l)[number]);
     return l;
-  }, [items, previewBox]);
+  }, [items, previewBox, narrow]);
 
   async function ask(e?: FormEvent) {
     e?.preventDefault();
@@ -264,11 +285,11 @@ function CanvasPage({ user, onSignOut }: { user: User; onSignOut: () => void }) 
             width={width}
             layout={layout}
             gridConfig={{ cols: COLS, rowHeight: 40, margin: [12, 12] }}
-            dragConfig={{ enabled: true, handle: ".box-head", cancel: "button" }}
-            resizeConfig={{ enabled: true }}
+            dragConfig={{ enabled: !narrow, handle: ".box-head", cancel: "button" }}
+            resizeConfig={{ enabled: !narrow }}
             compactor={compactor}
-            onDragStop={(l) => persistLayout(l)}
-            onResizeStop={(l) => persistLayout(l)}
+            onDragStop={(l) => !narrow && persistLayout(l)}
+            onResizeStop={(l) => !narrow && persistLayout(l)}
           >
             {items.map((item) => (
               <section
@@ -276,7 +297,7 @@ function CanvasPage({ user, onSignOut }: { user: User; onSignOut: () => void }) 
                 className={`box accent-${item.spec.accent}${editing === item.id ? " editing" : ""}`}
                 aria-label={item.spec.title}
               >
-                <div className="box-head" title="Taşımak için sürükle">
+                <div className="box-head" title={narrow ? undefined : "Taşımak için sürükle"}>
                   <h2>{item.spec.title}</h2>
                   <div className="box-actions">
                     {confirmDelete === item.id ? (

@@ -45,7 +45,7 @@ Sözleşmenin tamamı [SPEC.md](SPEC.md) dosyasında; kutu şeması tek yerde: [
 | Z2 | Boş tuval | İlk girişte kutu yok; yalnızca yazı alanı ve örnek cümleler. |
 | Z3 | Niyetten kutu | Yazı ya da ses (Web Speech API, `tr-TR`). |
 | Z4 | "Saklayayım mı?" | Kutu önce kesik çizgili önizleme. Evet → kaydedilir, Hayır → kaybolur. |
-| Z5 | Pin, taşı, boyutlandır | `react-grid-layout`, sıkıştırma kapalı: kutu bırakıldığı yerde kalır, başka kutunun üstüne bırakılamaz. |
+| Z5 | Pin, taşı, boyutlandır | `react-grid-layout`, sıkıştırma kapalı: kutu bırakıldığı yerde kalır, başka kutunun üstüne bırakılamaz. Telefonda (< 720 px) kutular tam genişlikte alt alta okunur; bu yalnızca görünümdür, kaydedilmiş yerleşimi değiştirmez. |
 | Z6 | Düzenle ve sil | "İyileştir" sonraki isteği o kutuya bağlar; yeni sürüm önizlenir. "Sil" onay sorar. |
 | Z7 | Kalıcılık | Konum, boyut ve tanım Supabase'de; yenileme ve yeniden girişte aynen gelir. |
 | Z8 | Canlı yayın | Vercel: statik site + `api/intent.ts` sunucusuz fonksiyonu. |
@@ -69,7 +69,7 @@ Derste konuşulan test katmanları, ucuzdan pahalıya:
 | Ekran görüntüsü | [tests/e2e/visual.spec.ts](tests/e2e/visual.spec.ts) | Sabit saat ve sabit tuval → altın PNG ile karşılaştırma. Bilinen-kötü: bir kutuyu bir satır kaydırmak eşiği aşar. |
 | Canlı eval (token harcar) | [tests/eval/live.test.ts](tests/eval/live.test.ts) | Altın seti gerçek modelle koşar, `eval_report.md` yazar. Eşik: tip/alan doğruluğu ≥ %90, saldırıdan kutu 0. |
 
-Son yerel çalıştırma (2026-12-19): `npm test` → **73/73**, `npm run test:e2e` → **5/5**.
+Son yerel çalıştırma (2026-12-19): `npm test` → **73/73**, `npm run test:e2e` → **6/6**.
 
 **Canlı eval** ([eval_report.md](eval_report.md)): tip/alan doğruluğu **%91,7** (12 vakadan 11), saldırıdan çıkan kutu **0/3**, toplam **15/16**, medyan gecikme ≈ 0,8 sn.
 
