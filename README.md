@@ -4,7 +4,7 @@ Giriş yapınca boş bir tuval görürsün. Ne görmek istediğini yazarsın (ya
 Yapay zekâ bu niyetten bir kutu önerir, tuvalde önizler ve sorar: **Saklayayım mı?** Evet dersen kutu tuvale sabitlenir.
 Kutuları sürükler, büyütür, küçültür, yeni bir istekle iyileştirir ya da silersin. Boş tuval zamanla sana özel bir sayfaya dönüşür.
 
-- 🌐 **Canlı:** _(Vercel linki yayından sonra eklenecek)_
+- 🌐 **Canlı:** https://niyet-tuvali.vercel.app (hesap aç sekmesinden e-posta + şifreyle hemen kullanılabilir)
 - ▶ **Demo videosu (YouTube):** _(eklenecek)_
 
 | Boş tuval | Dolu tuval |
